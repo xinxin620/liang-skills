@@ -11,6 +11,7 @@
 - 来源：<真实剧本场景 ID>
 - 参考图：<REF/PLAN 槽位，逐项：顺序、路径或条目 ID、中文名称、用途、控制、不得控制；按顺序编号成 <Picture N>>
 - 主体映射：<Subject 1> = <角色> = <Picture 1> = S1；<Subject 2> = 环境 = <Picture 2>；画外角色不入画，不占编号、不写音色
+- 参考音色：<IMG-ID>=<voices 文件名>（02 确认台绑了音频才写；每单元 ≤3 段，对应正文 <Audio N>）
 - 声线映射：<Subject 1> = <角色> = S1 = <固定音色 - now 本场状态>
 - 空间锁：<屏幕左右、朝向、轴线、出入口、禁止镜像>
 - 口型纪律：<只有谁可以动嘴；其他人嘴部状态；无对白镜写双唇闭合>
@@ -24,6 +25,10 @@
 subject_definitions:
 
 <Subject 1> is 【角色名】 in <Picture 1>, with 【身份 + 脸型骨相 + 五官 + 识别特征 + 服装各层，逐字抄视觉设定】. Preserve the facial features, hairstyle, costume, body proportions, and overall appearance from the reference image. <Subject 1> (S1) always uses one fixed voice: 【终身固定音色】 - now 【本场状态】. Do not change.
+【↑ 无参考音频才这样写内联声音锁；该主体绑了音频文件则删掉 always uses one fixed voice 整串，改在下一行写 <Audio N>（见下）】
+
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1), male voice, follow its tone and speaking rhythm.
+【有绑定音频才写本行，紧跟被锚主体的定义行；听不出性别删 "male voice, "；每单元 ≤3 段 Audio（各 2–15 秒、合计 ≤15 秒），超了先主讲人/发声者；入画不说话但绑了音频的角色也写，且保留 stays silent】
 
 <Subject 2> is the 【餐厅/客厅/办公室】 environment in <Picture 2>, featuring 【场景 + 固定家具 + 光源方向 + 色调】. Preserve its layout, palette and lighting exactly.
 【每单元重编号：<Subject 1> = <Picture 1> = 本单元入画的那个角色；<Subject 2> = <Picture 2> = 环境；画外角色不定义、不占编号、不写音色】
@@ -39,7 +44,12 @@ subject_definitions:
 
 summary: [reference generation] 【一到三句本单元可见状态变化，不写抽象结论；前缀按实际任务类型选，如 keyframe completion / video continuation，多关系用 + 拼接】
 
-retention_analysis: <Subject 1> (appears in [Shot 1]–[Shot N]): fully_preserved - 【脸型、服装层、比例、身高关系】; pose follows this unit. <Picture 3> (appears in [Shot 1]–[Shot N]): partially_preserved - 【布局与色光保留，道具摆位随本单元】. <Picture 4> (appears in [Shot 1]–[Shot N]): fully_preserved - 【A stays screen-LEFT, B stays screen-RIGHT; axis never crossed; arrangement never mirrored】.
+retention_analysis: <Subject 1> (appears in [Shot 1]–[Shot N]): fully_preserved - 【脸型、服装层、比例、身高关系】; pose follows this unit.
+
+<Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.
+【每个 <Audio N> 一行，与 subject_definitions 里的 Audio 行一一对应；没有 Audio 就删本行】
+
+<Picture 3> (appears in [Shot 1]–[Shot N]): partially_preserved - 【布局与色光保留，道具摆位随本单元】. <Picture 4> (appears in [Shot 1]–[Shot N]): fully_preserved - 【A stays screen-LEFT, B stays screen-RIGHT; axis never crossed; arrangement never mirrored】.
 
 detailed_description: The target video uses a cinematic live-action style with 【色调 + 光质 + 质感】.
 

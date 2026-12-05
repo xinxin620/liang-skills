@@ -79,6 +79,7 @@ first_last_frame）与人物设定图（定妆照 / 四视图）作为配套能�
 - 参考图槽位与顺序（REF/PLAN）：
 - 主体映射：<Subject N> ↔ 角色 / 视觉设定 / <Picture N>
 - 声线映射：角色 ↔ <Subject N> ↔ Sx（含固定音色）
+- 音频素材（有真实参考音频才写）：<IMG-ID/文件名> ↔ <Subject N>（每单元 ≤3 段，各 2–15 秒、合计 ≤15 秒）
 - 空间锁：屏幕左右、朝向、轴线、出入口、禁止镜像
 - 台词来源：剧本场景 ID 与逐字文本（快线写 `快线生成 · 用户已选方向 <X>`）
 - 对白容量：各镜可发声字数 ÷ 约 4.1 字/秒（中文小样本参考值）
@@ -99,6 +100,7 @@ first_last_frame）与人物设定图（定妆照 / 四视图）作为配套能�
 - 来源：SC-EP001-007
 - 参考图：REF-...（顺序：1）· ...（用途：身份；控制：...；不得控制：...）
 - 主体映射：<Subject 1> = 师娘 = <Picture 1> = S1
+- 参考音色：IMG-CHAR-SHIANG-01=师娘音色.mp3（有绑定才写；对应正文 <Audio 1>，每单元 ≤3 段）
 - 声线映射：师娘 = <Subject 1> = S1 = <固定音色与说话方式>
 - 空间锁：...
 - 口型纪律：...
@@ -121,11 +123,15 @@ subject_definitions:
 
 <Subject 1> is 【角色】 in <Picture 1>, with 【脸型骨相 + 五官 + 识别特征 + 服装各层】.
 
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1), male voice, follow its tone and speaking rhythm.
+
 <Subject 2> is the 【餐厅/客厅/办公室】 environment in <Picture 2>, featuring 【布局、家具、光、色】.
 
 summary: [reference generation] 【一到三句可见状态变化】
 
 retention_analysis: <Subject 1> (appears in [Shot 1]–[Shot N]): fully_preserved - 【保留什么】.
+
+<Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.
 
 detailed_description: [Shot 1] ... <Subject 1> (S1) says: <d>[Chinese]逐字台词</d>
 
@@ -225,6 +231,34 @@ non_diegetic_music: N/A
 - 把"无字幕、无水印、禁换位、禁手脸融合"等约束**折进对应段落**，不另开 H3 不认识的
   字段；只保留针对本镜真实风险的约束，不堆通用负面词。
 
+### 参考音频（`<Audio N>`）——有真实音频文件时的音色锚
+
+上游（资产确认台）给某个入画主体绑了参考音频文件时（消息里的「本集已绑参考音色」表、
+或单元元数据「- 参考音色：IMG-…=文件名」有它），**用原生 `<Audio N>` 标签锁音色**，
+两处各写一行，别漏 retention：
+
+```text
+<Audio 1> is the voice-timbre reference for <Subject 1> (S1), male voice, follow its tone and speaking rhythm.
+<Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.
+```
+
+- 第 1 行写在 `subject_definitions` 里、被锚 Subject 定义行的**下一行独立成行**（与
+  `<Subject N>` / `<Picture N>` 定义行同级，段间空一行）；第 2 行写在 `retention_analysis` 里。
+- `male voice` / `female voice` 按音频实际性别写；听不出或不确定就**整段省略性别**，
+  写成 `…for <Subject N> (Sx), follow its tone and speaking rhythm.`，不猜。
+- 编号：`<Audio N>` 与 `<Video N>` / `<Picture N>` **各自从 1 数、互不配对**，每单元独立从 1 起。
+- **每单元最多 3 段参考音频**（H3 `reference_audio` 上限），每段 2–15 秒、合计 ≤15 秒。
+  绑定超过 3 个时：先主讲人 / 本单元发声主体，再按音频时长短的优先；被砍掉的主体整条不写
+  `<Audio>`（退回内联声音锁或只留 `stays silent`），并在单元元数据「- 参考音色：」里照登全部绑定，
+  让创作者知道谁被槽位挤掉——**不要为第 4 个偷偷复用前面的 `<Audio k>` 编号**。
+- **与内联声音锁的优先级**：某主体有参考音频时，音色由 `<Audio N>` 锚住，`subject_definitions` 里
+  就**不再写** `always uses one fixed voice: … Do not change.` 那串内联音色（写了会和音频参考打架）；
+  只在该主体本场有特殊说话状态时，于 `<Audio N>` 行句尾补 `- now 【本场状态】`。
+  **没有参考音频文件的主体**才用内联 `always uses one fixed voice:` 写死文字音色。
+- **入画但不说话、且绑了音频的角色**：照写 `<Audio N>`（锚的是音色，不等于让他开口），
+  同时保留 `<Subject N> (SN) stays silent in this scene and does not speak at all.` 声明——
+  嘴型纪律与音色锚是两回事，互不冲突。画外不入画的角色仍整条不定义、不写音频。
+
 文戏的逐镜写法、嘴型纪律（单人镜覆盖法）、声音锁两截、成品帧续拍、接戏三类型、
 不可能动作三拍结构、Forbidden 三层，全部见
 [references/h3-reference-guide.md](references/h3-reference-guide.md)。
@@ -293,7 +327,11 @@ non_diegetic_music: N/A
 - [ ] 分镜表里每句台词都在某 `[Shot N]` 里以 `<d>[语言]…</d>`（按台词实际语言）落地
 - [ ] 每句台词有单人镜覆盖（或过肩虚化/双人单实焦兜底），该镜有 Mouth discipline 行
 - [ ] 无台词镜写了 `Mouths closed, both still.` 或等价的嘴部状态
-- [ ] 不说话的角色的音色一个字没写，且写了 `stays silent` 声明
+- [ ] 不说话且**无参考音频**的角色的音色一个字没写，且写了 `stays silent` 声明；
+  绑了参考音频的入画角色即使不说话也写 `<Audio N>` 锚音色（并保留 `stays silent`）
+- [ ] 有绑定音频文件的入画主体都在 `subject_definitions` 有 `<Audio k> is the voice-timbre
+  reference for <Subject N> (Sx)…` 行、`retention_analysis` 有对应 `<Audio k> (Sx): reference - …` 行；
+  每单元 ≤3 段、编号各自从 1 起、有 Audio 的主体不再写内联 `always uses one fixed voice`
 - [ ] 屏幕左右、身体朝向、轴线、身高差、道具摆位、待机角色状态在每镜重述
 - [ ] 每个镜头边界都定了类型：组内 紧接（承接三件套）/ 跳切省略；容器间 承接式硬切（写明接的姿态与道具状态）；换场
 - [ ] 容器切分同时过两道：剧情断点没被劈开（同一因果链在一组内），容器累计 4–15 秒

@@ -239,9 +239,15 @@ a clear, cool young woman's voice, soft in volume - now low and earnest. Do not 
 ```
 
 - 破折号前是**终身音色**（跨场次逐字复制）；`- now …` 后是**本场状态**（可改）。
-- 本场不说话的角色：音色一个字不写（写了等于告诉模型他准备说话），
+- 本场不说话且**没有参考音频**的角色：音色一个字不写（写了等于告诉模型他准备说话），
   显式声明 `<Subject 2> (S2) stays silent in this scene and does not speak at all.`
   （无台词角色不分配 `(Sx)`，只写 Subject 标签。）
+- **有真实参考音频文件的主体走 `<Audio N>` 原生标签，不写内联声音锁**：
+  `<Audio k> is the voice-timbre reference for <Subject N> (Sx), [male/female voice, ]follow its
+  tone and speaking rhythm.` 写在 `subject_definitions`（被锚主体定义行下一行），
+  `retention_analysis` 补 `<Audio k> (Sx): reference - follow vocal timbre and pace,
+  do not copy the original audio recording.` 每单元 ≤3 段、各 2–15 秒合计 ≤15 秒、编号从 1；
+  绑了音频但不说话的角色照样写 Audio 并保留 `stays silent`（详见 SKILL.md「参考音频」节）。
 
 ### 接戏：先定类型，默认硬切
 
