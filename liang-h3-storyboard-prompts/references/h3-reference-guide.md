@@ -165,6 +165,8 @@ the arrangement is never mirrored.
   full-reference 放在前）：`The target video uses a cinematic live-action style with ...`。
 - 镜头分段强制规则：风格基调句单独一段；每个 `[Shot N]` 开新段、写在段首；
   该镜的台词、嘴型纪律与继镜说明留在本镜段内；绝不能让下一刀粘在上一镜半句话的后面。
+  **`detailed_description:` 字段行本身不与 `[Shot 1]` 挤同一行**：行尾只带风格基调句，
+  `[Shot 1]` 空一行另起段（`detailed_description: [Shot 1] …` 同行＝返工）。
   中文块的「分镜正文」使用同样的分段方式，中文分镜表一镜一行。
 - 第一镜无时间戳；后续刀默认也不写时间点，直接 `[Shot 2] ...` 顺序切镜。
   要写就统一写成 `[Shot 2] At 00:03.500, ...`，严格递增且小于单元时长；

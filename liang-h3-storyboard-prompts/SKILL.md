@@ -133,7 +133,9 @@ retention_analysis: <Subject 1> (appears in [Shot 1]–[Shot N]): fully_preserve
 
 <Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.
 
-detailed_description: [Shot 1] ... <Subject 1> (S1) says: <d>[Chinese]逐字台词</d>
+detailed_description: The target video uses a 【风格基调：色调 + 光质 + 质感】.
+
+[Shot 1] ... <Subject 1> (S1) says: <d>[Chinese]逐字台词</d>
 
 [Shot 2] At 00:03.500, ...
 
@@ -222,7 +224,9 @@ non_diegetic_music: N/A
   按台词实际语言选），语言标签外不另写口语特征。
 - **镜头分段排版（强制）**：`[Shot N]` 必须独立成段，放在每个镜头描述段落的开头（标签后直接写该刀内容），
   中文块的 `分镜正文` 和中文分镜表也必须每镜另起一段。不得把下一刀粘在上一刀的句尾或半句话之后；
-  不得把 `[Shot 2]` 放在 `Mouth discipline`、台词、继镜说明等句子的中间。风格基调单列在 `[Shot 1]` 之前。
+  不得把 `[Shot 2]` 放在 `Mouth discipline`、台词、继镜说明等句子的中间；**`detailed_description:`
+  字段行也不与 `[Shot 1]` 挤同一行**——字段行行尾只带风格基调句，`[Shot 1]` 空一行另起段
+  （`detailed_description: [Shot 1] …` 同行＝返工）。风格基调单列在 `[Shot 1]` 之前。
 - **段间空行（强制，中英文块同规）**：字段行（`subject_definitions:` / `summary:` …）、每条
   `<Subject N>` / `<Picture N>` 定义行、每个 `[Shot N]` 段之间**一律空一行**——整块提示词按段
   呼吸，投喂前肉眼可核段落边界，H3 按行首字段名认段、空行不伤解析。
