@@ -258,13 +258,14 @@ def validate_unit(unit: str, block: str) -> list[Issue]:
         issues.append(Issue(unit, "H3 正文缺少 [Shot 1]"))
 
     if mode == "reference":
+        # 新排版：字段行行尾只写冒号、条目从下一行起。取到下一个字段行为止，两种写法都认。
         retention_match = re.search(
-            r"^retention_analysis\s*:\s*(.*)$",
+            r"^retention_analysis\s*:(.*?)(?=^\S+\s*:|\Z)",
             prompt,
-            re.MULTILINE,
+            re.MULTILINE | re.DOTALL,
         )
         retention_text = retention_match.group(1) if retention_match else ""
-        if retention_text and not any(term in retention_text for term in RETENTION_TERMS):
+        if retention_text.strip() and not any(term in retention_text for term in RETENTION_TERMS):
             issues.append(Issue(unit, "retention_analysis 未写保留强度"))
 
     issues.extend(validate_subject_picture_labels(prompt, unit))
