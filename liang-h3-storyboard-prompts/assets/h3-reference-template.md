@@ -28,7 +28,7 @@ subject_definitions:
 【↑ 无参考音频才这样写内联声音锁；该主体绑了音频文件则删掉 always uses one fixed voice 整串，改在下一行写 <Audio N>（见下）】
 
 <Audio 1> is the voice-timbre reference for <Subject 1> (S1), male voice, follow its tone and speaking rhythm.
-【有绑定音频才写本行，紧跟被锚主体的定义行；听不出性别删 "male voice, "；每单元 ≤3 段 Audio（各 2–15 秒、合计 ≤15 秒），超了先主讲人/发声者；入画不说话但绑了音频的角色也写，且保留 stays silent】
+【有绑定音频才写本行，紧贴被锚主体的定义行（中间不空行，同一主体的两截）；听不出性别删 "male voice, "；每单元 ≤3 段 Audio（各 2–15 秒、合计 ≤15 秒），超了先主讲人/发声者；入画不说话但绑了音频的角色也写，且保留 stays silent】
 
 <Subject 2> is the 【餐厅/客厅/办公室】 environment in <Picture 2>, featuring 【场景 + 固定家具 + 光源方向 + 色调】. Preserve its layout, palette and lighting exactly.
 【每单元重编号：<Subject 1> = <Picture 1> = 本单元入画的那个角色；<Subject 2> = <Picture 2> = 环境；画外角色不定义、不占编号、不写音色】
@@ -44,10 +44,11 @@ subject_definitions:
 
 summary: [reference generation] 【一到三句本单元可见状态变化，不写抽象结论；前缀按实际任务类型选，如 keyframe completion / video continuation，多关系用 + 拼接】
 
-retention_analysis: <Subject 1> (appears in [Shot 1]–[Shot N]): fully_preserved - 【脸型、服装层、比例、身高关系】; pose follows this unit.
+retention_analysis:
 
+<Subject 1> (appears in [Shot 1]–[Shot N]): fully_preserved - 【脸型、服装层、比例、身高关系】; pose follows this unit.
 <Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.
-【每个 <Audio N> 一行，与 subject_definitions 里的 Audio 行一一对应；没有 Audio 就删本行】
+【字段行行尾只写冒号，条目从下一行起（retention_analysis: <Subject 1> … 同行＝返工）；每个 <Audio N> 一行紧贴对应 Subject 条目行，与 subject_definitions 里的 Audio 行一一对应；没有 Audio 就删本行】
 
 <Picture 3> (appears in [Shot 1]–[Shot N]): partially_preserved - 【布局与色光保留，道具摆位随本单元】. <Picture 4> (appears in [Shot 1]–[Shot N]): fully_preserved - 【A stays screen-LEFT, B stays screen-RIGHT; axis never crossed; arrangement never mirrored】.
 
@@ -71,12 +72,16 @@ non_diegetic_music: N/A
 主体定义：
 
 <Subject 1> 是 <Picture 1> 中的【角色名】，【身份 + 脸型骨相 + 五官 + 识别特征 + 服装各层】。保持参考图中的五官、发型、服装、身材比例与整体形象。<Subject 1> (S1) 声音固定为【终身固定音色】——现在是【本场状态】，不变。
+<Audio 1> 是 <Subject 1>（S1）的音色参考，男声，跟随其音色与说话节奏。【绑了音频才写本行，紧贴上面的主体定义行（不空行）；写了本行就删掉上一行的内联声音锁整串】
 
 <Subject 2> 是 <Picture 2> 中的【餐厅/客厅/办公室】环境：【场景 + 固定家具 + 光源方向 + 色调】。严格保持其布局、色调与光效。
 
 概要：参考生成。【一到三句可见状态变化】
 
-保留分析：<Subject 1>（出现于 [Shot 1]–[Shot N]）：完整保留——【脸型、服装层、比例、身高关系】；姿势随本单元。
+保留分析：
+
+<Subject 1>（出现于 [Shot 1]–[Shot N]）：完整保留——【脸型、服装层、比例、身高关系】；姿势随本单元。
+<Audio 1>（S1）：参考——跟随其人声音色与语速，不要复制原始音频录音。【有 Audio 才写本行，紧贴对应主体条目】
 
 分镜正文：全片采用【风格 + 色调 + 光质】。
 
@@ -98,6 +103,12 @@ non_diegetic_music: N/A
   多镜容器的对齐句写在 `subject_definitions` 之前（正文第一行），风格基调句写在 `[Shot 1]` 之前。
 - **段间空行（中英文块同规）**：六个字段行之间、每条 `<Subject N>` / `<Picture N>` 标签行之间、
   每个 `[Shot N]` 段之间一律空一行；H3 按行首字段名认段，空行只为提交前按段核对边界。
+  **两个例外紧贴不空行**：`<Audio k> is the voice-timbre reference for …` 紧贴它所锚的
+  `<Subject N>` 定义行；`retention_analysis` 里的 `<Audio k> (Sx):` 行紧贴对应的 Subject 条目行。
+  `retention_analysis:` 字段行行尾只写冒号、条目从下一行起（同行＝返工）。
+- **`<Picture N>` 不得越界**：正文引用的最大 `<Picture N>` ≤ 本单元实际挂图张数（元数据「- 参考图：」列了几张就是几张）。
+  道具、服装、状态变化没单独挂参考图就纯文字写（`a dark hard-shell suitcase, handle extended`），
+  绝不编 `<Picture 5>` 这种指向不存在挂图的编号——H3 收到越界引用不报错，只会自由发挥。
 - **条目独立成行、标签打头**：`subject_definitions:` 之后每个被单独追踪的主体各占一行，标签写在行首（官方写法）；
   图只用于定义某个 Subject 时在定义行内写 `in <Picture N>`，不另起一行。
 - **summary 首行任务类型前缀**：默认 `[reference generation]`；关键帧当首/尾帧用写 `keyframe completion`，

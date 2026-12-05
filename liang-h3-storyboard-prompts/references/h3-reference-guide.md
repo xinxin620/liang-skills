@@ -144,13 +144,22 @@ Qing'er sets down the firewood and hands Shiniang a water dipper; ...
 - 音频：`fully_copy / partially_copy / reference / weak_reference`
 
 ```text
-retention_analysis: <Subject 1> (appears in [Shot 1]–[Shot 3]): fully_preserved - face shape,
+retention_analysis:
+
+<Subject 1> (appears in [Shot 1]–[Shot 3]): fully_preserved - face shape,
 costume layers, body proportions and height relationship stay identical; pose follows this unit.
+<Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.
+
 <Picture 3> (appears in [Shot 1]–[Shot 3]): partially_preserved - pond-side layout, lantern tree
-and night palette are kept. <Picture 5> (appears in [Shot 1]–[Shot 3]): fully_preserved -
+and night palette are kept.
+
+<Picture 5> (appears in [Shot 1]–[Shot 3]): fully_preserved -
 Shiniang stays screen-LEFT, Feng stays screen-RIGHT; the camera never crosses the axis and
 the arrangement is never mirrored.
 ```
+
+`retention_analysis:` 字段行行尾只写冒号，条目从下一行起（`retention_analysis: <Subject 1> …`
+同行＝返工）；各条目之间空一行，`<Audio k> (Sx):` 行紧贴它对应的 Subject 条目行。
 
 - 每张图只负责它 `用途` 声明的事：角色板不决定构图，场景板不决定人物长相，
   站位图把"屏幕布置、轴线、禁止镜像被保留"写进来。
@@ -246,9 +255,11 @@ a clear, cool young woman's voice, soft in volume - now low and earnest. Do not 
   （无台词角色不分配 `(Sx)`，只写 Subject 标签。）
 - **有真实参考音频文件的主体走 `<Audio N>` 原生标签，不写内联声音锁**：
   `<Audio k> is the voice-timbre reference for <Subject N> (Sx), [male/female voice, ]follow its
-  tone and speaking rhythm.` 写在 `subject_definitions`（被锚主体定义行下一行），
-  `retention_analysis` 补 `<Audio k> (Sx): reference - follow vocal timbre and pace,
-  do not copy the original audio recording.` 每单元 ≤3 段、各 2–15 秒合计 ≤15 秒、编号从 1；
+  tone and speaking rhythm.` 写在 `subject_definitions`（**紧贴**被锚主体定义行的下一行，
+  同一主体的两截、中间不空行），`retention_analysis` 补
+  `<Audio k> (Sx): reference - follow vocal timbre and pace,
+  do not copy the original audio recording.`（同样紧贴该 Subject 的保留条目行）。
+  每单元 ≤3 段、各 2–15 秒合计 ≤15 秒、编号从 1；
   绑了音频但不说话的角色照样写 Audio 并保留 `stays silent`（详见 SKILL.md「参考音频」节）。
 
 ### 接戏：先定类型，默认硬切

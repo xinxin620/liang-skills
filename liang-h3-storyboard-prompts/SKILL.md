@@ -91,6 +91,10 @@ first_last_frame）与人物设定图（定妆照 / 四视图）作为配套能�
 
 确认后再按"单元元数据 → 逐镜表 → H3 可复制正文（英文）→ 逐段中文对照"的顺序成稿。
 
+**两个小节标题是硬结构，一个都不许省**：每个单元的代码块前必须有
+`### H3 提示词（…）` 与 `### 中文对照` 两行标题。下游工作台靠这两个标题定位正文块，
+漏写会让整单元的提示词在界面上显示「缺正文」——代码块本身写再好也没用。
+
 ## 生成单元结构
 
 ```markdown
@@ -122,15 +126,15 @@ first_last_frame）与人物设定图（定妆照 / 四视图）作为配套能�
 subject_definitions:
 
 <Subject 1> is 【角色】 in <Picture 1>, with 【脸型骨相 + 五官 + 识别特征 + 服装各层】.
-
 <Audio 1> is the voice-timbre reference for <Subject 1> (S1), male voice, follow its tone and speaking rhythm.
 
 <Subject 2> is the 【餐厅/客厅/办公室】 environment in <Picture 2>, featuring 【布局、家具、光、色】.
 
 summary: [reference generation] 【一到三句可见状态变化】
 
-retention_analysis: <Subject 1> (appears in [Shot 1]–[Shot N]): fully_preserved - 【保留什么】.
+retention_analysis:
 
+<Subject 1> (appears in [Shot 1]–[Shot N]): fully_preserved - 【保留什么】.
 <Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.
 
 detailed_description: The target video uses a 【风格基调：色调 + 光质 + 质感】.
@@ -198,6 +202,9 @@ non_diegetic_music: N/A
 站位图不决定人物身份。素材编号按同类素材**在本单元「输入参考图」里**的 `顺序` 递增：
 第 1 张图是 `<Picture 1>`，视频、音频各自从 1 数起（每个单元/job 各自从 1 起，
 多镜容器合法重编号的前提）；编号必须和挂图顺序一致，
+**正文引用的最大 `<Picture N>` 不得超过本单元实际挂图张数**——道具、服装、状态变化
+没单独挂参考图就纯文字写（`a dark hard-shell suitcase, handle extended`），
+绝不编 `<Picture 5>` 这种指向不存在挂图的编号（H3 收到越界引用不报错，只会自由发挥）。
 两套编号不一致时模型会收到矛盾说明而接口不报错。
 
 ## H3 正文规则（reference 六段为主）
@@ -230,6 +237,11 @@ non_diegetic_music: N/A
 - **段间空行（强制，中英文块同规）**：字段行（`subject_definitions:` / `summary:` …）、每条
   `<Subject N>` / `<Picture N>` 定义行、每个 `[Shot N]` 段之间**一律空一行**——整块提示词按段
   呼吸，投喂前肉眼可核段落边界，H3 按行首字段名认段、空行不伤解析。
+  **两个例外（紧贴上一行、不空行）**：① `<Audio k> is the voice-timbre reference for …` 行
+  紧贴它所锚的 `<Subject N>` 定义行（同一主体的两截，空行会拆成两个东西）；
+  ② `retention_analysis:` 字段行**不与前缀挤同一行**——行尾只写冒号，条目从下一行起
+  （`retention_analysis: <Subject 1> …` 同行＝返工），其下各保留条目之间空一行、
+  `<Audio k> (Sx): reference - …` 行紧贴它对应的 Subject 条目行。
 - `overall_soundscape`：只汇总环境声、物理音效、非语言人声；不重复对白。
 - `non_diegetic_music`：无非画内配乐写 `N/A`，不留空让模型补乐。
 - 把"无字幕、无水印、禁换位、禁手脸融合"等约束**折进对应段落**，不另开 H3 不认识的
@@ -246,8 +258,8 @@ non_diegetic_music: N/A
 <Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.
 ```
 
-- 第 1 行写在 `subject_definitions` 里、被锚 Subject 定义行的**下一行独立成行**（与
-  `<Subject N>` / `<Picture N>` 定义行同级，段间空一行）；第 2 行写在 `retention_analysis` 里。
+- 第 1 行写在 `subject_definitions` 里、**紧贴**被锚 Subject 定义行的下一行（同一主体的两截，
+  中间不空行）；第 2 行写在 `retention_analysis` 里、**紧贴**该 Subject 的保留条目行下一行。
 - `male voice` / `female voice` 按音频实际性别写；听不出或不确定就**整段省略性别**，
   写成 `…for <Subject N> (Sx), follow its tone and speaking rhythm.`，不猜。
 - 编号：`<Audio N>` 与 `<Video N>` / `<Picture N>` **各自从 1 数、互不配对**，每单元独立从 1 起。
@@ -323,8 +335,10 @@ non_diegetic_music: N/A
 ## 自检清单（交付前逐条过）
 
 - [ ] 每单元有唯一状态链、4–15 秒整数时长、明确模式、完整六段（或三段）正文
+- [ ] 每个单元都有 `### H3 提示词` 与 `### 中文对照` 两行小节标题（漏写＝下游显示「缺正文」）
 - [ ] 代码块外没有任何独立成行的 `<Subject N>` / `<Picture N>` 标签定义（文件头、单元元数据、分镜表都不许）
-- [ ] 每个 `<Subject N>`、`<Picture N>`、`Sx` 都有唯一定义且跨单元一致；编号与挂图 `顺序` 一致
+- [ ] 每个 `<Subject N>`、`<Picture N>`、`Sx` 都有唯一定义且跨单元一致；编号与挂图 `顺序` 一致，
+  **正文引用的最大 `<Picture N>` ≤ 本单元实际挂图张数**（道具没挂图就纯文字写，不编越界编号）
 - [ ] 一张图只属于一个主体；**入画无图角色写成纯文字定义**（不挂 `in <Picture N>`、不加兜底句），
   画外角色整条不定义；场景锚只给 `用途：地理` 的图
 - [ ] 每张参考图有 `顺序`、中文名、`用途`、`控制`、`不得控制`
