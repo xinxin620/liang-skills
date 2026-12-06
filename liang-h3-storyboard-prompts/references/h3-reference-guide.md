@@ -145,7 +145,6 @@ Qing'er sets down the firewood and hands Shiniang a water dipper; ...
 
 ```text
 retention_analysis:
-
 <Subject 1> (appears in [Shot 1]–[Shot 3]): fully_preserved - face shape,
 costume layers, body proportions and height relationship stay identical; pose follows this unit.
 <Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.

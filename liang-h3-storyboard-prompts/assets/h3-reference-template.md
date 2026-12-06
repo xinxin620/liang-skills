@@ -23,7 +23,6 @@
 
 ```text
 subject_definitions:
-
 <Subject 1> is 【角色名】 in <Picture 1>, with 【身份 + 脸型骨相 + 五官 + 识别特征 + 服装各层，逐字抄视觉设定】. Preserve the facial features, hairstyle, costume, body proportions, and overall appearance from the reference image. <Subject 1> (S1) always uses one fixed voice: 【终身固定音色】 - now 【本场状态】. Do not change.
 【↑ 无参考音频才这样写内联声音锁；该主体绑了音频文件则删掉 always uses one fixed voice 整串，改在下一行写 <Audio N>（见下）】
 
@@ -45,10 +44,9 @@ subject_definitions:
 summary: [reference generation] 【一到三句本单元可见状态变化，不写抽象结论；前缀按实际任务类型选，如 keyframe completion / video continuation，多关系用 + 拼接】
 
 retention_analysis:
-
 <Subject 1> (appears in [Shot 1]–[Shot N]): fully_preserved - 【脸型、服装层、比例、身高关系】; pose follows this unit.
 <Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.
-【字段行行尾只写冒号，条目从下一行起（retention_analysis: <Subject 1> … 同行＝返工）；每个 <Audio N> 一行紧贴对应 Subject 条目行，与 subject_definitions 里的 Audio 行一一对应；没有 Audio 就删本行】
+【标题行紧贴第一条条目（中间空行＝返工）；每个 <Audio N> 一行紧贴对应 Subject 条目行，与 subject_definitions 里的 Audio 行一一对应；没有 Audio 就删本行】
 
 <Picture 3> (appears in [Shot 1]–[Shot N]): partially_preserved - 【布局与色光保留，道具摆位随本单元】. <Picture 4> (appears in [Shot 1]–[Shot N]): fully_preserved - 【A stays screen-LEFT, B stays screen-RIGHT; axis never crossed; arrangement never mirrored】.
 
@@ -70,7 +68,6 @@ non_diegetic_music: N/A
 
 ```text
 主体定义：
-
 <Subject 1> 是 <Picture 1> 中的【角色名】，【身份 + 脸型骨相 + 五官 + 识别特征 + 服装各层】。保持参考图中的五官、发型、服装、身材比例与整体形象。<Subject 1> (S1) 声音固定为【终身固定音色】——现在是【本场状态】，不变。
 <Audio 1> 是 <Subject 1>（S1）的音色参考，男声，跟随其音色与说话节奏。【绑了音频才写本行，紧贴上面的主体定义行（不空行）；写了本行就删掉上一行的内联声音锁整串】
 
@@ -79,7 +76,6 @@ non_diegetic_music: N/A
 概要：参考生成。【一到三句可见状态变化】
 
 保留分析：
-
 <Subject 1>（出现于 [Shot 1]–[Shot N]）：完整保留——【脸型、服装层、比例、身高关系】；姿势随本单元。
 <Audio 1>（S1）：参考——跟随其人声音色与语速，不要复制原始音频录音。【有 Audio 才写本行，紧贴对应主体条目】
 

@@ -124,7 +124,6 @@ first_last_frame）与人物设定图（定妆照 / 四视图）作为配套能�
 
 ```text
 subject_definitions:
-
 <Subject 1> is 【角色】 in <Picture 1>, with 【脸型骨相 + 五官 + 识别特征 + 服装各层】.
 <Audio 1> is the voice-timbre reference for <Subject 1> (S1), male voice, follow its tone and speaking rhythm.
 
@@ -133,7 +132,6 @@ subject_definitions:
 summary: [reference generation] 【一到三句可见状态变化】
 
 retention_analysis:
-
 <Subject 1> (appears in [Shot 1]–[Shot N]): fully_preserved - 【保留什么】.
 <Audio 1> (S1): reference - follow vocal timbre and pace, do not copy the original audio recording.
 
@@ -234,13 +232,15 @@ non_diegetic_music: N/A
   不得把 `[Shot 2]` 放在 `Mouth discipline`、台词、继镜说明等句子的中间；**`detailed_description:`
   字段行也不与 `[Shot 1]` 挤同一行**——字段行行尾只带风格基调句，`[Shot 1]` 空一行另起段
   （`detailed_description: [Shot 1] …` 同行＝返工）。风格基调单列在 `[Shot 1]` 之前。
-- **段间空行（强制，中英文块同规）**：字段行（`subject_definitions:` / `summary:` …）、每条
-  `<Subject N>` / `<Picture N>` 定义行、每个 `[Shot N]` 段之间**一律空一行**——整块提示词按段
-  呼吸，投喂前肉眼可核段落边界，H3 按行首字段名认段、空行不伤解析。
-  **两个例外（紧贴上一行、不空行）**：① `<Audio k> is the voice-timbre reference for …` 行
+- **段间空行（强制，中英文块同规）**：每条 `<Subject N>` / `<Picture N>` 定义行、每个 `[Shot N]`
+  段、以及内容跟标题同行的字段（`summary:` / `overall_soundscape:` …）之间**一律空一行**——整块
+  提示词按段呼吸，投喂前肉眼可核段落边界，H3 按行首字段名认段、空行不伤解析。
+  **标题独占一行的字段（`subject_definitions:` / `retention_analysis:`）：标题行紧贴它的第一条内容、
+  中间不空行**（标题与首条之间空一行＝返工）；从第二条内容起各条之间才空一行。
+  **另两个例外（紧贴上一行、不空行）**：① `<Audio k> is the voice-timbre reference for …` 行
   紧贴它所锚的 `<Subject N>` 定义行（同一主体的两截，空行会拆成两个东西）；
-  ② `retention_analysis:` 字段行**不与前缀挤同一行**——行尾只写冒号，条目从下一行起
-  （`retention_analysis: <Subject 1> …` 同行＝返工），其下各保留条目之间空一行、
+  ② `retention_analysis:` 字段行**不与前缀挤同一行**——行尾只写冒号，第一条保留条目紧贴下一行起
+  （`retention_analysis: <Subject 1> …` 同行＝返工；标题与首条之间空行也＝返工），其下各保留条目之间空一行、
   `<Audio k> (Sx): reference - …` 行紧贴它对应的 Subject 条目行。
 - `overall_soundscape`：只汇总环境声、物理音效、非语言人声；不重复对白。
 - `non_diegetic_music`：无非画内配乐写 `N/A`，不留空让模型补乐。
