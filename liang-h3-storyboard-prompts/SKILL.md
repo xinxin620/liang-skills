@@ -1,6 +1,6 @@
 ---
 name: liang-h3-storyboard-prompts
-description: 把已确认的中文短剧剧本与视觉设定拆成 MiniMax H3（海螺）参考生视频的 H3-UNIT 分镜和可整体复制的提示词，覆盖 H3 全部模式（base / first_frame / first_last_frame / reference 六段），以参考生视频为主；支持文戏、高动态武戏、人物设定图三条分支，成稿保持中英文对照格式。用户点名 H3、参考生、六段式、多主体参考、站位锁、口型纪律、武戏高动态、定妆照/四视图或"把这场戏拆成 H3 分镜"时使用；普通分镜走 $short-drama-storyboard，不生成媒体。
+description: 把已确认的中文短剧剧本与视觉设定拆成 MiniMax H3（海螺）参考生视频的 H3-UNIT 分镜和可整体复制的提示词，覆盖 H3 全部模式（base / first_frame / first_last_frame / reference 六段），以参考生视频为主；支持文戏、高动态武戏、动作迁移（换人复原）、人物设定图四条分支，分镜成稿保持中英文对照格式，动作迁移走扁平结构。用户点名 H3、参考生、六段式、多主体参考、站位锁、口型纪律、武戏高动态、动作迁移、换人复原、100% 复原动作、照这条视频的动作重演、定妆照/四视图或"把这场戏拆成 H3 分镜"时使用；普通分镜走 $short-drama-storyboard，不生成媒体。
 license: MIT
 ---
 
@@ -19,13 +19,25 @@ first_last_frame）与人物设定图（定妆照 / 四视图）作为配套能�
 |---|---|---|
 | 分镜 / 镜头 / 对话 / 文戏 / 默认 | **文戏参考生** | [references/h3-reference-guide.md](references/h3-reference-guide.md)，全程走六段 |
 | **高动态** / 打斗 / 武戏 / 动作戏 | **武戏参考生** | [references/mode-action.md](references/mode-action.md)，六段壳＋中文动作＋镜头纪律 |
+| **动作迁移** / 换人复原 / 照这条视频的动作重演 / `动作迁移 A·B30·B50·B100` | **动作迁移** | [references/mode-motion-transfer.md](references/mode-motion-transfer.md)，**扁平结构、不写 `[Shot N]`、不写秒数、正文不描述动作** |
 | **人物提示词** / 定妆照 / 四视图 | **人物模式** | [references/mode-character.md](references/mode-character.md)，产出是上游参考图 |
 | 指定了目标视频模型为 H3 但只有起始帧 / 首尾帧 | 三段模式 | [references/base-modes.md](references/base-modes.md) |
+
+**武戏与动作迁移都带"动作"二字，判定只看一条：用户手上有没有一条要照抄的源视频。**
+有 → 动作迁移（动作全归 `<Video 1>`，正文一个字不写编排）；没有、动作由我按剧本设计 → 武戏。
+混用会写出既不复述动作、又自编一套拍链的四不像。
 
 人物模式在整条链的上游：定妆照/四视图出片后直接成为分镜的 `<Picture N>`/`<Subject N>`，
 少写一项识别特征，分镜里"保持参考图五官"就少一个抓手。
 
 ## 使用边界
+
+> **动作迁移分支走自己的规矩**：扁平块序、单一中文正文块（不要求英文/中文双块）、
+> 不写 `[Shot N]`、不写秒数、正文不描述动作、背景按 A/B30/B50/B100 从**真实源视频**填槽。
+> 下面「使用边界～交付格式～自检清单」里关于六段、双块、`[Shot N]` 排版、4–15 秒与结构校验的条目
+> **只约束分镜三条分支**，不适用于动作迁移；动作迁移的门禁与清单见
+> [references/mode-motion-transfer.md](references/mode-motion-transfer.md)。
+> 唯一两边共用的硬边界：仅针对 `minimax-h3`、不生成媒体、不改写剧情与台词。
 
 - 仅针对 `minimax-h3`（海螺）。项目档案已写 `target_video_model: minimax-h3` 或本轮点名才使用。
 - 不生成图片、视频或配音；不凭文件名声称图片存在；不改写剧情、人物身份或台词。
@@ -381,8 +393,11 @@ non_diegetic_music: N/A
 
 ## 按需知识
 
-- 六段全字段、模式映射、逐镜手法、接戏、中英对照译法，以及**动作迁移**（`<Video 1>` 换人复原）
-  与**视频内单物体替换**（换鞋/换包/换道具）写法：[H3 参考生全模式指南](references/h3-reference-guide.md)
+- 六段全字段、模式映射、逐镜手法、接戏、中英对照译法，以及**视频内单物体替换**
+  （换鞋/换包/换道具）写法：[H3 参考生全模式指南](references/h3-reference-guide.md)
+- **动作迁移**（`<Video 1>` 换人复原，扁平结构 + 背景四档 + 失效处方）：
+  [references/mode-motion-transfer.md](references/mode-motion-transfer.md)
+  ＋ 可复制空模板 [assets/h3-motion-transfer-template.md](assets/h3-motion-transfer-template.md)
 - 英文标准词表（景别、运镜、文戏机位角度、动作、嘴型、接戏固定句）：写英文正文选词时查
   [references/phrasebook.md](references/phrasebook.md)——只从表里取词，同义替换会让模型对同一动作产生不同理解
 - 三段模式（base / first_frame / first_last_frame）：[references/base-modes.md](references/base-modes.md)
