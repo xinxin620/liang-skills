@@ -19,7 +19,7 @@ first_last_frame）与人物设定图（定妆照 / 四视图）作为配套能�
 |---|---|---|
 | 分镜 / 镜头 / 对话 / 文戏 / 默认 | **文戏参考生** | [references/h3-reference-guide.md](references/h3-reference-guide.md)，全程走六段 |
 | **高动态** / 打斗 / 武戏 / 动作戏 | **武戏参考生** | [references/mode-action.md](references/mode-action.md)，六段壳＋中文动作＋镜头纪律 |
-| **动作迁移** / 换人复原 / 照这条视频的动作重演 / `动作迁移 A·B30·B50·B100` | **动作迁移** | [references/mode-motion-transfer.md](references/mode-motion-transfer.md)，**扁平结构、不写 `[Shot N]`、不写秒数、正文不描述动作** |
+| **动作迁移** / 换人复原 / 照这条视频的动作重演 / `动作迁移 B0·B30·B50·B100` | **动作迁移** | [references/mode-motion-transfer.md](references/mode-motion-transfer.md)，**扁平结构、不写 `[Shot N]`、不写秒数、正文不描述动作** |
 | **人物提示词** / 定妆照 / 四视图 | **人物模式** | [references/mode-character.md](references/mode-character.md)，产出是上游参考图 |
 | 指定了目标视频模型为 H3 但只有起始帧 / 首尾帧 | 三段模式 | [references/base-modes.md](references/base-modes.md) |
 
@@ -33,7 +33,7 @@ first_last_frame）与人物设定图（定妆照 / 四视图）作为配套能�
 ## 使用边界
 
 > **动作迁移分支走自己的规矩**：扁平块序、单一中文正文块（不要求英文/中文双块）、
-> 不写 `[Shot N]`、不写秒数、正文不描述动作、背景按 A/B30/B50/B100 从**真实源视频**填槽。
+> 不写 `[Shot N]`、不写秒数、正文不描述动作、背景按 B0/B30/B50/B100 从**真实源视频**填槽。
 > 下面「使用边界～交付格式～自检清单」里关于六段、双块、`[Shot N]` 排版、4–15 秒与结构校验的条目
 > **只约束分镜三条分支**，不适用于动作迁移；动作迁移的门禁与清单见
 > [references/mode-motion-transfer.md](references/mode-motion-transfer.md)。
