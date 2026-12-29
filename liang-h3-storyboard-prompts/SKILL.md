@@ -19,7 +19,7 @@ first_last_frame）与人物设定图（定妆照 / 四视图）作为配套能�
 |---|---|---|
 | 分镜 / 镜头 / 对话 / 文戏 / 默认 | **文戏参考生** | [references/h3-reference-guide.md](references/h3-reference-guide.md)，全程走六段 |
 | **高动态** / 打斗 / 武戏 / 动作戏 | **武戏参考生** | [references/mode-action.md](references/mode-action.md)，六段壳＋中文动作＋镜头纪律 |
-| **动作迁移** / 换人复原 / 照这条视频的动作重演 / `动作迁移 B0·B30·B50·B100` | **动作迁移** | [references/mode-motion-transfer.md](references/mode-motion-transfer.md)，**扁平结构、不写 `[Shot N]`、不写秒数、正文不描述动作** |
+| **动作迁移** / 换人复原 / 照这条视频的动作重演 / `动作迁移 B00·B20·B50·B30·B100` | **动作迁移** | [references/mode-motion-transfer.md](references/mode-motion-transfer.md)，**扁平结构、不写 `[Shot N]`、不写秒数、正文不描述动作** |
 | **人物提示词** / 定妆照 / 四视图 | **人物模式** | [references/mode-character.md](references/mode-character.md)，产出是上游参考图 |
 | 指定了目标视频模型为 H3 但只有起始帧 / 首尾帧 | 三段模式 | [references/base-modes.md](references/base-modes.md) |
 
@@ -33,8 +33,9 @@ first_last_frame）与人物设定图（定妆照 / 四视图）作为配套能�
 ## 使用边界
 
 > **动作迁移分支走自己的规矩**：扁平块序、单一中文正文块（不要求英文/中文双块）、
-> 不写 `[Shot N]`、不写秒数、正文不描述动作、背景按 B0/B30/B50/B100 从**真实源视频**填槽
-> （档位读**相似度**：B0=100%、B50≈50%、B30≈30%、B100≈0%，改动量 B0 < B50 < B30 < B100）。
+> 不写 `[Shot N]`、不写秒数、正文不描述动作、背景按 B00/B20/B50/B30/B100 从**真实源视频**填槽
+> （改动量从小到大 B00 < B20 < B50 < B30 < B100，相似度约 100%/80%/50%/30%/0%；
+> **B00 正文禁写任何百分比与精确材质词**，B20 起才自报相似度）。
 > 下面「使用边界～交付格式～自检清单」里关于六段、双块、`[Shot N]` 排版、4–15 秒与结构校验的条目
 > **只约束分镜三条分支**，不适用于动作迁移；动作迁移的门禁与清单见
 > [references/mode-motion-transfer.md](references/mode-motion-transfer.md)。
@@ -396,10 +397,10 @@ non_diegetic_music: N/A
 
 - 六段全字段、模式映射、逐镜手法、接戏、中英对照译法，以及**视频内单物体替换**
   （换鞋/换包/换道具）写法：[H3 参考生全模式指南](references/h3-reference-guide.md)
-- **动作迁移**（`<Video 1>` 换人复原，扁平结构 + 背景四档 + 失效处方）：
+- **动作迁移**（`<Video 1>` 换人复原，扁平结构 + 背景五档 + 失效处方）：
   [references/mode-motion-transfer.md](references/mode-motion-transfer.md)
   ＋ 可复制空模板 [assets/h3-motion-transfer-template.md](assets/h3-motion-transfer-template.md)
-  ＋ 已填实例（一份精简正文 + B0/B30/B50/B100 四档 `<Subject 2>` 对照）
+  ＋ 已填实例（一份精简正文 + B00/B20/B50/B30/B100 五档 `<Subject 2>` 对照）
   [assets/h3-motion-transfer-example.md](assets/h3-motion-transfer-example.md)——**只学句式，不抄场景与服装**
 - 英文标准词表（景别、运镜、文戏机位角度、动作、嘴型、接戏固定句）：写英文正文选词时查
   [references/phrasebook.md](references/phrasebook.md)——只从表里取词，同义替换会让模型对同一动作产生不同理解
