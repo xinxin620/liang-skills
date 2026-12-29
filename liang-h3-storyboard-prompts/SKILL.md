@@ -398,7 +398,7 @@ non_diegetic_music: N/A
 - **动作迁移**（`<Video 1>` 换人复原，扁平结构 + 背景四档 + 失效处方）：
   [references/mode-motion-transfer.md](references/mode-motion-transfer.md)
   ＋ 可复制空模板 [assets/h3-motion-transfer-template.md](assets/h3-motion-transfer-template.md)
-  ＋ 已填实例（完整版 + 精简版对照，含素材风险表与背景选型判断）
+  ＋ 已填实例（一份精简正文 + B0/B30/B50/B100 四档 `<Subject 2>` 对照）
   [assets/h3-motion-transfer-example.md](assets/h3-motion-transfer-example.md)——**只学句式，不抄场景与服装**
 - 英文标准词表（景别、运镜、文戏机位角度、动作、嘴型、接戏固定句）：写英文正文选词时查
   [references/phrasebook.md](references/phrasebook.md)——只从表里取词，同义替换会让模型对同一动作产生不同理解

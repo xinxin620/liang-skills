@@ -3,7 +3,7 @@
 复制整段填占位。【】之外的固定句式不要改——它们是动作通道的锚点。
 **这是动作迁移，不是分镜**：不写 `[Shot N]`、不写秒数、正文不描述任何动作编排（动作全归 `<Video 1>`）。
 结构规则见 [../references/mode-motion-transfer.md](../references/mode-motion-transfer.md)，
-填好的对照实例（完整版 + 精简版）见 [h3-motion-transfer-example.md](h3-motion-transfer-example.md)——
+填好的实例（一份精简正文 + 四档 `<Subject 2>` 对照）见 [h3-motion-transfer-example.md](h3-motion-transfer-example.md)——
 **实例只学句式，场景与服装照抄会让每次都长成同一个地方**。
 
 ## 先定两件事（没定就别动笔）

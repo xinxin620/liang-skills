@@ -272,5 +272,5 @@ B100 的新场景明度**由服装定，不由喜好定**：
 3 段 `reference_audio`；视频与音频每段 2–15 秒且各自合计 ≤15 秒。
 源视频超过 15 秒时**在分镜阶段剪短**，不要指望提示词让模型自己截；分辨率优先 `2K`（`768P` 下手部与发丝易崩）。
 可复制空模板见 [../assets/h3-motion-transfer-template.md](../assets/h3-motion-transfer-template.md)，
-填好的完整版 + 精简版对照实例见
+填好的实例（一份精简正文 + 四档 `<Subject 2>` 对照）见
 [../assets/h3-motion-transfer-example.md](../assets/h3-motion-transfer-example.md)。
